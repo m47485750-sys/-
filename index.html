@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>سوپرمارکت من | تور ۳۶۰ درجه</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pannellum@2.5.6/build/pannellum.css">
+<style>
+:root{--green:#174b35;--line:#dce7df;--muted:#66736b}
+*{box-sizing:border-box}body{margin:0;background:#f4f7f4;color:#17231c;font-family:Tahoma,Arial,sans-serif}
+header{background:#174b35;color:#fff;padding:17px max(16px,calc((100% - 1120px)/2));display:flex;align-items:center;justify-content:space-between;gap:12px}
+h1{font-size:21px;margin:0}header small{color:#d8e9df}.tag{border:1px solid #8bb59d;border-radius:22px;padding:7px 12px;font-size:12px}
+main{max-width:1120px;margin:22px auto;padding:0 16px}.intro h2{font-size:20px;margin:0 0 7px}.intro p{font-size:13px;color:var(--muted);line-height:1.8;margin:0 0 15px}
+#panorama{width:100%;height:min(68vh,620px);min-height:390px;border-radius:17px;overflow:hidden;background:#dce7df;box-shadow:0 8px 26px #173d2d18}
+.hint{font-size:12px;color:#526258;margin:10px 2px 17px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.panel{background:#fff;border:1px solid var(--line);border-radius:15px;padding:16px}.panel h3{margin:0 0 12px;font-size:16px}
+.products{display:grid;grid-template-columns:1fr 1fr;gap:9px}.card{border:1px solid var(--line);border-radius:12px;padding:11px;cursor:pointer;background:#fff}.card.active{border:2px solid #239563;background:#f3fbf6}
+.emoji{height:58px;background:#eaf4ed;border-radius:9px;display:grid;place-items:center;font-size:29px;margin-bottom:8px}.card strong{font-size:13px}.price{color:#16814f;font-size:13px;font-weight:bold;margin-top:6px}.stock{font-size:12px;color:#58665d;margin-top:5px}
+.detail{display:flex;gap:13px;align-items:center}.detail .emoji{width:82px;height:82px;flex:none;font-size:38px}.detail p{font-size:13px;line-height:1.9;color:#65736a}.detail .price{font-size:19px}
+.note{background:#edf4ee;border-radius:10px;padding:11px;font-size:12px;color:#5d6a61;line-height:1.9;margin-top:13px}
+.pnlm-hotspot-base{background:#168a55!important;border:3px solid white!important;width:34px!important;height:34px!important;border-radius:50%!important;box-shadow:0 2px 10px #0006!important}
+.pnlm-hotspot-base:after{content:"";position:absolute;inset:8px;border-radius:50%;background:white}
+.pnlm-tooltip{font-family:Tahoma,Arial,sans-serif!important;direction:rtl}
+.pnlm-hotspot .pnlm-tooltip span{font-family:Tahoma,Arial,sans-serif}
+footer{text-align:center;color:#718078;font-size:11px;padding:22px}
+@media(max-width:720px){header{padding:14px 16px}main{margin:15px auto}#panorama{height:56vh;min-height:340px}.grid{grid-template-columns:1fr}.intro h2{font-size:18px}}
+</style></head>
+<body>
+<header><div><h1>سوپرمارکت من</h1><small>بازدید مجازی و مشاهده قیمت و موجودی</small></div><span class="tag">نسخه آزمایشی</span></header>
+<main>
+<section class="intro"><h2>وارد فروشگاه شوید و آزادانه اطراف را ببینید</h2><p>با ماوس یا انگشت تصویر را بکشید تا ۳۶۰ درجه بچرخید. روی نقطه‌های سبز کالاها بزنید تا مشخصات و برچسب موجودی نمایش داده شود.</p></section>
+<div id="panorama"></div>
+<div class="hint">راهنما: کشیدن تصویر = چرخش ۳۶۰ درجه · اسکرول یا دو انگشت = بزرگ‌نمایی · نقطه سبز = اطلاعات کالا</div>
+<section class="grid">
+<div class="panel"><h3>فهرست کالاهای نمونه</h3><div class="products" id="products"></div></div>
+<div class="panel"><h3>مشخصات محصول انتخاب‌شده</h3><div id="detail"></div><div class="note">این سایت نمایشی است. تصویر پانوراما و کالاها نمونه‌اند و قیمت و موجودی واقعی نیستند. برای نسخه واقعی باید از فروشگاه عکس ۳۶۰ درجه گرفته شود و اطلاعات کالاها به پنل مدیریت متصل شود.</div></div>
+</section></main><footer>سوپرمارکت من · نمونه آزمایشی تور ۳۶۰ درجه</footer>
+<script src="https://cdn.jsdelivr.net/npm/pannellum@2.5.6/build/pannellum.js" onerror="fallback360()"></script>
+<script>
+const data=[
+ {name:"شیر پرچرب یک لیتری",price:"۴۵٬۰۰۰ تومان",stock:"۱۸ عدد",desc:"شیر پاستوریزه · حجم یک لیتر",emoji:"🥛",yaw:-125,pitch:2},
+ {name:"روغن مایع ۱.۵ لیتری",price:"۹۰٬۰۰۰ تومان",stock:"۱۰ عدد",desc:"روغن مایع مخصوص پخت‌وپز",emoji:"🫗",yaw:-48,pitch:3},
+ {name:"برنج ایرانی ۱۰ کیلویی",price:"۱٬۲۰۰٬۰۰۰ تومان",stock:"۶ کیسه",desc:"برنج ایرانی · بسته ۱۰ کیلویی",emoji:"🍚",yaw:48,pitch:2},
+ {name:"نوشابه خانواده",price:"۵۵٬۰۰۰ تومان",stock:"۳۵ عدد",desc:"نوشیدنی گازدار · بطری خانواده",emoji:"🥤",yaw:125,pitch:1}
+];
+let viewer=null;
+function choose(i){
+ document.querySelectorAll('.card').forEach((el,j)=>el.classList.toggle('active',i===j));
+ const p=data[i];
+ document.getElementById('detail').innerHTML=`<div class="detail"><div class="emoji">${p.emoji}</div><div><strong>${p.name}</strong><div class="price">${p.price}</div><p>${p.desc}<br><b>موجودی: ${p.stock}</b></p></div></div>`;
+ if(viewer) viewer.lookAt(p.pitch,p.yaw,75,800);
+}
+document.getElementById('products').innerHTML=data.map((p,i)=>`<div class="card ${i===0?'active':''}" onclick="choose(${i})"><div class="emoji">${p.emoji}</div><strong>${p.name}</strong><div class="price">${p.price}</div><div class="stock">برچسب موجودی: ${p.stock}</div></div>`).join('');
+document.getElementById('detail').innerHTML='';
+if(window.pannellum){
+ viewer=pannellum.viewer('panorama',{type:'equirectangular',panorama:'panorama.jpg',autoLoad:true,showControls:true,compass:false, hfov:105, hotSpots:data.map((p,i)=>({pitch:p.pitch,yaw:p.yaw,type:'info',text:p.name+' | موجودی: '+p.stock,clickHandlerFunc:()=>choose(i)}))});
+ choose(0);
+}else{
+ fallback360();
+}
+function fallback360(){
+ const host=document.getElementById('panorama');
+ host.innerHTML='';
+ host.style.position='relative';
+ host.style.cursor='grab';
+ host.style.overflow='hidden';
+ const scene=document.createElement('div');
+ scene.style.cssText="position:absolute;inset:0;background-image:url('panorama.jpg');background-repeat:repeat-x;background-size:200% 100%;background-position:50% 50%;";
+ host.appendChild(scene);
+ const markerLayer=document.createElement('div');
+ markerLayer.style.cssText="position:absolute;inset:0;pointer-events:none;";
+ host.appendChild(markerLayer);
+ data.forEach((p,i)=>{
+   const dot=document.createElement('button');
+   dot.type='button';
+   dot.textContent='●';
+   dot.title=p.name;
+   dot.style.cssText="position:absolute;top:48%;left:"+((i+1)*20)+"%;transform:translate(-50%,-50%);width:38px;height:38px;border:3px solid white;border-radius:50%;background:#168a55;color:white;font-size:20px;box-shadow:0 2px 10px #0008;pointer-events:auto;cursor:pointer;";
+   dot.addEventListener('click',()=>choose(i));
+   markerLayer.appendChild(dot);
+ });
+ let down=false,startX=0,startPos=50;
+ function getPos(){return parseFloat(scene.style.backgroundPositionX)||50;}
+ host.addEventListener('pointerdown',e=>{down=true;startX=e.clientX;startPos=getPos();host.setPointerCapture(e.pointerId);host.style.cursor='grabbing';});
+ host.addEventListener('pointermove',e=>{if(!down)return;let next=startPos-(e.clientX-startX)/host.clientWidth*100;next=((next%100)+100)%100;scene.style.backgroundPositionX=next+'%';});
+ function stop(){down=false;host.style.cursor='grab';}
+ host.addEventListener('pointerup',stop);host.addEventListener('pointercancel',stop);
+ host.addEventListener('wheel',e=>{e.preventDefault();}, {passive:false});
+ const msg=document.createElement('div');
+ msg.textContent='حالت جایگزین: تصویر را با انگشت یا ماوس به چپ و راست بکشید؛ برای دیدن کالا روی نقطه سبز بزنید.';
+ msg.style.cssText="position:absolute;bottom:10px;right:10px;left:10px;background:#0009;color:white;padding:8px 10px;border-radius:8px;font:12px Tahoma;text-align:center;pointer-events:none;";
+ host.appendChild(msg);
+ choose(0);
+}
+</script></body></html>
